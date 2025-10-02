@@ -167,7 +167,7 @@ vecteur_couleur <- c(
   "63 kV" = "#5fbb68",
   "225 kV" = "#64cdccff",
   "400 kV" = "#91dceaff",
-  "150 kV" = "#a4a4d5ff"
+  "150 kV" = "purple"
 )
 
 ```
