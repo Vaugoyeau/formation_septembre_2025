@@ -1,0 +1,305 @@
+---
+title: "Réalisation de graphiques"
+format:
+  pdf:
+    toc: true
+    number-sections: true
+  html:
+    toc: true
+    toc_float: true
+execute: 
+  echo: false
+  warning: false
+---
+
+## import des packages
+
+```{r}
+library(tidyverse)
+```
+
+## import des données
+
+```{r}
+installation_production_stockage <- read_csv("data/installations_production_stockage.csv")
+```
+
+```{r}
+table_pays_de_la_loire <- installation_production_stockage |> 
+  filter(
+    region == "Pays de la Loire",
+    nbInstallations == 1
+  ) |> 
+  arrange(desc(maxPuis)) |> 
+  group_by(departement) |> 
+  slice(1) |> 
+  select(departement, commune, maxPuis)
+```
+
+Voici la table @tbl-pays_de_la_loire  
+
+```{r}
+# table_pays_de_la_loire <- read_csv("data/table_pays_de_la_loire.csv")
+```
+
+
+En cas de problème sur le code, vous pouvez contacter [Valentin](mailto:valentin.cadoret@rte-france.com) ou moi sur <marie.vaugoyeau@gmail.com>   
+![](img/RTE_logo.svg.png)    
+
+
+## représentation graphique de base
+
+::: callout-note
+Ceci est très intéressant.
+:::
+
+```{r}
+plot(table_pays_de_la_loire)
+```
+
+```{r}
+ggplot(table_pays_de_la_loire) +
+  aes(x = maxPuis) +
+  geom_histogram()
+```
+
+```{r}
+ggplot(table_pays_de_la_loire) +
+  aes(x = commune) +
+  geom_bar()
+```
+
+```{r}
+table_pays_de_la_loire |> 
+  ggplot() +
+  aes(x = commune, y = maxPuis) +
+  geom_bar(stat = "identity")
+```
+
+```{r}
+installation_production_stockage |> 
+  filter(region == "Corse") |> 
+  ggplot() +
+  aes(
+    x = tensionRaccordement,
+    y = maxPuis
+  ) +
+  geom_boxplot() +
+  geom_jitter() 
+```
+
+## diagramme en barres
+
+::: {.callout-caution appearance="simple" icon="false"}
+## Ceci est le titre
+
+J'ai juste à remplir le texte.  
+:::
+
+```{r}
+(installation_production_stockage |> 
+  ggplot() +
+  aes(x = tensionRaccordement |> fct_infreq()) +
+  geom_bar() +
+  labs(
+    x = "tension de raccordement",
+    title = "Distribution de la tension de raccordement"
+  )) |> 
+  ggsave(filename = "img/tension_raccordement.png")
+```
+
+```{r}
+#| label: fig-histogramme_nb_installations
+#| fig-cap: "Histogramme sur les installations"
+
+installation_production_stockage |> 
+  ggplot() +
+  aes(x = nbInstallations) +
+  geom_histogram(binwidth = 5)
+```
+
+```{r}
+installation_production_stockage |> 
+  ggplot() +
+  aes(x = energieStockable, y = "") +
+  geom_boxplot() +
+  geom_point()
+```
+
+Cf l'histogramme réalisé : @fig-histogramme_nb_installations  
+
+
+## personnaliser les graphiques
+
+```{r}
+installation_production_stockage |> 
+  ggplot() +
+  aes(
+    x = tensionRaccordement |> fct_infreq(),
+    color = tensionRaccordement
+    ) +
+  geom_bar(
+    color = "red",
+    fill = "blue"
+  ) +
+  labs(
+    x = "tension de raccordement",
+    title = "Distribution de la tension de raccordement"
+  )
+```
+
+```{r}
+table_pays_de_la_loire |> 
+  ggplot() +
+  aes(x = commune, y = maxPuis, color = departement) +
+  geom_point()
+```
+
+```{r}
+installation_production_stockage |> 
+  distinct(tensionRaccordement)
+
+vecteur_couleur <- c(
+  "BT" = "#EB1E2CFF",
+  "HTA" = "#fd6f30ff",
+  "90 kV" = "#f9a729ff",
+  "COURANT CONTINU" = "#f9d23cff",
+  "63 kV" = "#5fbb68",
+  "225 kV" = "#64cdccff",
+  "400 kV" = "#91dceaff",
+  "150 kV" = "#a4a4d5ff"
+)
+
+```
+
+```{r}
+installation_production_stockage |> 
+  filter(region %in% c("Corse", "Martinique")) |>
+  ggplot() +
+  aes(
+    y = maxPuis,
+    x = tensionRaccordement,
+    shape = region
+  ) +
+  # geom_boxplot() +
+  geom_jitter(
+    alpha = 0.3,
+    aes(color = tensionRaccordement)
+    ) + 
+  scale_color_manual(values = vecteur_couleur) +
+  theme_bw() +
+  labs(
+    title = "Tension de raccordement de la Corse",
+    x = "Tension de raccordement",
+    y = "Puissance maximum",
+    color = "Tension"
+  )
+
+
+```
+
+```{r}
+installation_production_stockage |> 
+  # filter(maxPuis < 300) |> 
+  ggplot() +
+  aes(
+    x = maxPuis,
+    y = filiere,
+    color = filiere
+  ) |> 
+  geom_boxplot() +
+  theme_classic() +
+  theme(legend.position = "none") +
+  scale_x_continuous(trans = "log10") +
+  labs(x = "puissance max (log10)")
+  # coord_cartesian(xlim = c(0, 300))
+  
+  
+```
+
+```{r}
+installation_production_stockage |> 
+  ggplot() +
+  aes(x = nbInstallations) +
+  geom_histogram() +
+  scale_x_continuous(trans = "log10") +
+  labs(x = "nombre d'installations (log10)") +
+  theme_bw()
+```
+
+```{r}
+installation_production_stockage |> 
+  ggplot() +
+  aes(
+    x = tensionRaccordement,
+    y = maxPuis,
+    color = tensionRaccordement
+  ) +
+  geom_jitter() +
+  scale_color_manual(values = vecteur_couleur) +
+  facet_wrap(~ region, scales = "free") +
+  theme_bw()+ 
+  theme(legend.position = "none")
+ggsave("img/tension_raccordement_par_region.png")
+```
+
+```{r}
+
+map(
+  .x = drop_na(installation_production_stockage, region)$region |> fct_unique(),
+  .f = ~ (
+    installation_production_stockage |>
+      filter(region == .x) |> 
+      ggplot() +
+      aes(
+        x = tensionRaccordement,
+        y = maxPuis,
+        color = tensionRaccordement
+      ) +
+      geom_jitter() +
+      scale_color_manual(values = vecteur_couleur) +
+      labs(
+        title = .x
+      ) +
+      theme_bw()+ 
+      theme(legend.position = "none")
+  ) |> 
+    ggsave(filename = glue::glue("img/{.x}.png"))
+)
+
+```
+
+```{r}
+installation_production_stockage |> 
+  ggplot() +
+  aes(
+    x =  dateRaccordement |> 
+      dmy() |> 
+      year(),
+    fill = dateRaccordement |> 
+      dmy() |> 
+      month(label = TRUE, abbr = FALSE)
+  ) +
+  geom_histogram(position = "dodge") +
+  labs(fill = "Mois", x = "année") +
+  theme_classic()
+```
+
+```{r}
+#| eval: false
+
+installation_production_stockage$dateRaccordement |> 
+  dmy() |> 
+  month(label = TRUE, abbr = FALSE)
+```
+
+```{r}
+#| label: tbl-pays_de_la_loire
+#| tbl-cap: "Tableau des pays de la loire"
+
+table_pays_de_la_loire
+```
+
+
+
+

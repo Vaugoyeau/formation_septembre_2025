@@ -1,0 +1,122 @@
+---
+title: "Formation InitR septembre - octobre 2025"
+author: "Marie Vaugoyeau"
+format:
+  docx: 
+    toc: true
+    toc-title: "Sommaire"
+  html: 
+    toc: true
+---
+
+## Objectif  
+Apprendre à coder en `R`.  
+C'est une *formation d'initiation* à `R`.  
+Spécialement pour les **débutant.e.s**.  
+
+```{r}
+# truc 
+```
+
+## Enregistrer du code  
+```{r}
+3 + 7
+```
+
+Le résultat de mon calcul est : `r 3+7` cm.  
+
+
+## création d'objets  
+
+```{r}
+x <- 2
+z = 6
+
+x * 3 -> y
+y <- x * 3
+```
+
+```{r}
+class(x)
+```
+
+## Création et manipulation de vecteurs  
+```{r}
+temps <- c(10, 13, 25, 17, 12, 16)
+(distance <- c(8, 20, 18, 13, 10, 21))
+
+vitesse <- distance / (temps / 60)
+
+trio_vitesse <- c(vitesse[2], vitesse[6], vitesse[5])
+trio_vitesse_bis <- vitesse[c(2, 6, 5)]
+
+trio_vitesse == trio_vitesse_bis
+```
+
+## Utilisation de la fonction `mean()`  
+
+La vitesse moyenne est `r round(mean(vitesse))` km/h.  
+
+
+## Utilisation du pipe  
+```{r}
+etape_un <- c(1:30)
+etape_deux <- sqrt(etape_un)
+etape_trois <- mean(etape_deux)
+floor(etape_trois)
+```
+
+```{r}
+floor(
+  mean(
+    sqrt(
+      c(1:30)
+    )
+  )
+)
+```
+
+```{r}
+objet <- c(1:30) |> 
+  sqrt() |> 
+  mean() |> 
+  floor()
+```
+
+```{r}
+library(magrittr)
+c(1:30) %>% sqrt()
+
+c(1:20) |> mean()
+```
+
+## Itération  
+
+```{r}
+double_boucle <- c()
+
+for (i in (1:10)) {
+  double_boucle[i] <- i * 2
+}
+```
+
+```{r}
+double_fonction <- seq(from = 2, to = 20, by = 2)
+```
+
+
+```{r}
+double_vecteur <- c(1:10) * 2
+```
+
+
+## Création de phrases  
+```{r}
+prenom <- c("Alice", "Marc", "Julie", "Chales")
+lieu <- c("plage", "montagne", "mer", "cuisine")
+
+phrase <- paste(prenom, "va à la", lieu)
+glue::glue("{prenom} va à la {lieu}") |> as.character()
+```
+
+

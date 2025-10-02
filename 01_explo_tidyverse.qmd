@@ -1,0 +1,75 @@
+---
+title: "Première exploration du `{tidyverse}`"
+format: html
+---
+
+## `{purrr}`  
+```{r}
+library(tidyverse)
+```
+
+### création texte  
+```{r}
+def_rte <- "RTE, sigle du Réseau de transport d'électricité, est le gestionnaire du réseau public de transport d'électricité haute tension en France métropolitaine[3]. Il s'agit d'une filiale d'EDF. RTE fait partie du Réseau européen des gestionnaires de réseau de transport d’électricité (ENTSO-E), organisation qui regroupe les gestionnaires de réseaux de transport à haute et très haute tension de 35 pays[4]. Elle découle de la fusion le 1er juillet 2009 de l'UCTE, de BALTSO, de NORDEL, d'ATSOI et d'UKTSOA. Les réseaux de ces sociétés desservent, via les réseaux de distribution, une population d'environ 500 millions de personnes. Ils se décomposent en cinq grands systèmes synchrones : l'Europe continentale (à laquelle est rattachée la Turquie), les pays baltes, les pays nordiques, l'Irlande et la Grande-Bretagne[5]. Les réseaux à basse et moyenne tension françaises ne sont pas du ressort de RTE. Elles sont exploitées par des gestionnaires de réseau de distribution (GRD). Le plus gros, servant 95 % des usagers, est Enedis (anciennement ERDF), filiale d'EDF. Le reste est desservi par les GRD rattachés à plus d'une centaines d'entreprises locales de distribution (ELD), dont les plus importantes en nombre d'usagers[6] sont Électricité de Strasbourg, l'Usine d'électricité de Metz, Sorégies dans la Vienne, Séolis dans les Deux-Sèvres et GEG à Grenoble."
+```
+
+Calcul longueur  
+```{r}
+map(
+  .x = str_split(def_rte, "\\."),
+  .f = ~ str_length(.x)
+)
+```
+
+
+```{r}
+def_rte |> 
+  str_split("\\.") |> 
+  map(.f = ~ str_length(.x))
+```
+
+
+```{r}
+c("plage", "campagne", "montagne") |> 
+  map2(
+    .x = c("Alice", "Justine", "Marie"),
+    .f = ~ str_c(.x, " va à la ", .y)
+  )
+```
+
+```{r}
+map2(
+  .x = c("Alice", "Justine", "Marie"),
+  .y = c("plage", "campagne", "montagne"),
+  .f = ~ str_c(.x, " va à la ", .y)
+)
+```
+
+### niveau de liste  
+```{r}
+liste_mot <- def_rte |> 
+  str_split("\\.") |> 
+  map(.f = ~ str_split(.x, " "))
+```
+
+
+```{r}
+liste_mot[[1]][3]
+```
+
+```{r}
+liste_mot |> 
+  map_depth(2, ~ str_length(.x))
+```
+
+```{r}
+def_rte |> 
+  str_split("\\.") |> 
+  map(.f = ~ str_split(.x, " ")) |> 
+  map_depth(2, ~ str_length(.x))
+```
+
+```{r}
+liste_mot[[1]][[3]]
+```
+

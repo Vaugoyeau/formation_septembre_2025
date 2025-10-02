@@ -1,0 +1,17 @@
+{
+  "formation_sptembre_2025.qmd": {
+    "formation_sptembre_2025.html": "3f8a4291",
+    "formation_sptembre_2025.tex": "c1e6ae5e",
+    "formation_sptembre_2025.docx": "df3a5bfa"
+  },
+  "03_representation_graphique.qmd": {
+    "03_representation_graphique.tex": "1f7a7d27",
+    "03_representation_graphique.html": "66b90126"
+  },
+  "01_explo_tidyverse.qmd": {
+    "01_explo_tidyverse.html": "07c04ac7"
+  },
+  "02_manipulation_donnees.qmd": {
+    "02_manipulation_donnees.html": "79ad6210"
+  }
+}
